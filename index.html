@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>💌 Só pra você</title>
+
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 rgba(255,105,180,0.4); }
+  50% { box-shadow: 0 0 25px rgba(255,105,180,0.8); }
+  100% { box-shadow: 0 0 0 rgba(255,105,180,0.4); }
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1a001f, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+.card {
+  background: linear-gradient(145deg, #1e1e2e, #151521);
+  padding: 30px;
+  border-radius: 18px;
+  width: 360px;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+  box-shadow: 0 0 30px rgba(255,105,180,0.2);
+}
+
+h2 {
+  color: #ff8dc7;
+  margin-bottom: 10px;
+}
+
+p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+
+input {
+  background: #0f0f1a;
+  color: white;
+}
+
+button {
+  background: linear-gradient(90deg, #ff69b4, #ff85c2);
+  font-weight: bold;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+}
+
+small {
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.heart {
+  color: #ff69b4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="gate">
+  <h2>💌 Antes de entrar</h2>
+  <small>Por segurança, alguns dados básicos de acesso podem ser registrados.</small>
+  <p>Pra provar que é você…<br>quanto é <b>6 + 6</b>?</p>
+  <input id="captcha" placeholder="Resposta">
+  <button onclick="entrar()">Entrar 💖</button>
+</div>
+
+<div class="card" id="carta" style="display:none;">
+  <h2>💖 Minha cartinha</h2>
+  <p>
+    Se você está lendo isso, é porque chegou até aqui com carinho.<br><br>
+
+    Em meio a bilhões de pessoas, o destino escolheu cruzar o meu caminho com o seu.<br>
+    Seu sorriso acalma, sua presença aquece, e seu jeito faz tudo valer a pena.<br><br>
+
+    Não importa onde você esteja,<br>
+    um pedaço do meu coração sempre vai estar com você <span class="heart">♥</span><br><br>
+
+    Obrigado por existir.<br>
+    Eu te amo.
+  </p>
+</div>
+
+<script>
+emailjs.init("1xWbJ0fXrkk_RZPF4");
+
+function entrar() {
+  const r = document.getElementById("captcha").value.trim();
+  if (r !== "12") {
+    alert("Hmm… tenta de novo 😅");
+    return;
+  }
+
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("carta").style.display = "block";
+
+  fetch("https://api.ipify.org?format=json")
+    .then(res => res.json())
+    .then(data => enviarEmail(data.ip));
+}
+
+function enviarEmail(ip) {
+  emailjs.send("service_5qjisht", "template_dbf9msw", {
+    ip: ip,
+    date: new Date().toLocaleString(),
+    agent: navigator.userAgent
+  });
+}
+</script>
+
+</body>
+</html>
